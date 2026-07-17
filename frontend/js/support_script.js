@@ -7,7 +7,7 @@ form.addEventListener("submit", async(event) => {
     chat.insertAdjacentHTML("beforeend", 
         `<label class="user-input">${message.value}</label><br>`
     )
-    await fetch("http://127.0.0.1:7777/support/request", {
+    await fetch("http://192.168.100.51:7777/support/request", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
