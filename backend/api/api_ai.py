@@ -13,14 +13,12 @@ router = APIRouter(
 gemini = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
 )
+chat = gemini.chats.create(model="gemini-3.1-flash-lite")
 
 class MessageSchema(BaseModel):
     text: str
 
 @router.post("/response")
 async def generate_response(payload: MessageSchema):
-    response = gemini.models.generate_content(
-        model="gemini-3.1-flash-lite",
-        contents=payload.text
-    )
+    response = chat.send_message(payload.text)
     return response.text
