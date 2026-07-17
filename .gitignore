@@ -12,5 +12,5 @@ uv.lock
 .DS_store
 
 # Virtual environments
-.venv
+.venv/
 .env
